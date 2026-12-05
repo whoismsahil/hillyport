@@ -15,7 +15,7 @@ ROOT = SRC.parent / "public"
 # changes whenever a stylesheet or script does, so browsers fetch the new one
 VERSION = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([*ROOT.glob("css/*.css"), *ROOT.glob("js/*.js")]))).hexdigest()[:10]
 FONTS = "".join(f'<link rel="preload" href="fonts/{f}-latin.woff2" as="font" type="font/woff2" crossorigin>' for f in ("stint-ultra-condensed", "alegreya", "dm-mono")) + f'<link rel="stylesheet" href="css/fonts.css?v={VERSION}">'
-ICON = "images/favicon.png"
+ICON = "images/favicon.png?v=2"
 SHARE = "https://m-sahil.vercel.app/images/share.jpg"  # link previews need a full address
 # runs before anything paints: entrance animations, saved theme, and a reload starting at the top
 BOOT = "\n".join((
