@@ -192,7 +192,7 @@ def home():
         rows += f'<li><a href="{x["file"]}">{x["name"]} <span>({n:02})</span></a></li>'
         covers += f'<a href="{x["file"]}" tabindex="-1" aria-hidden="true"><img class="c-{x["file"][:-5]}" src="{x.get("art") or img(x["cover"])}" alt=""><span class="view mono"><span>View case study →</span></span></a>'
     shots = "".join(petals(n, k) for n, k in enumerate(("tulip", "poppy", "lily", "cosmos"), 1))
-    page("index.html", "Mohammad Sahil · Product / Visual Designer", f'''
+    page("index.html", "Mohammad Sahil - Product / Visual Designer", f'''
 <div class="loader mono" role="status" aria-label="Loading">{dandelion()}</div>
 <section class="intro" aria-label="Introduction">
   <div class="stage">
@@ -271,7 +271,7 @@ def playground():
         low = max(low, top + step)
         cards += f'<{tag} class="pcard" {at(left, top, width, tilts[k % len(tilts)], speed)}><div class="float">{inside}</div></{tag}>'
     # the work floats over the title, which stays put; each piece can also be picked up and moved
-    page("playground.html", "Playground · Mohammad Sahil", f'''
+    page("playground.html", "Mohammad Sahil - Product / Visual Designer", f'''
 <section class="pg" style="--tall:{low + 10:.0f}vw">
   <div class="pg-back"><h1 class="pg-title">Playground</h1></div>
   <p class="pg-line">Things I design and build after hours, for the fun of it. <span class="pg-hint">[ Drag them around ]</span></p>
@@ -285,7 +285,7 @@ def about():
     services = "".join(
         f'<li>{bloom(k, "l")}<span>{name}</span>{bloom(k, "r")}</li>'
         for name, k in (("Product Design", "cosmos"), ("Visual Design", "tulip"), ("Design System", "lily"), ("Brand Strategy", "poppy"), ("AI Prototyping &amp;<br>Design to Code", "dandelion")))
-    page("about.html", "About · Mohammad Sahil", f'''
+    page("about.html", "Mohammad Sahil - Product / Visual Designer", f'''
 <section class="ab-open">
   <div class="ab-pin">
     <h1 aria-label="I'm a little obsessive about the details, sometimes probably more than I should."><span class="ab-line">I'm a little</span> <span class="ab-giant">Obsessive</span> <span class="ab-line">about the details, sometimes<br> probably more than I should.</span></h1>
