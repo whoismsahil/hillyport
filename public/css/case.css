@@ -1,0 +1,164 @@
+/* additions on top of the original Framer styles */
+
+/* The export carries the phone type sizes only; these are the sizes your live site uses on wider screens. */
+@media (min-width:810px) and (max-width:1199.98px){
+  .case :is([style*="--framer-font-size:14px"],[style*="--framer-font-size: 14px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:16px!important}
+  .case :is([style*="--framer-font-size:24px"],[style*="--framer-font-size: 24px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:28px!important}
+  .case :is([style*="--framer-font-size:32px"],[style*="--framer-font-size: 32px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:40px!important}
+  .case :is([style*="--framer-font-size:44px"],[style*="--framer-font-size: 44px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:48px!important}
+  .case :is([style*="--framer-font-size:48px"],[style*="--framer-font-size: 48px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:56px!important}
+}
+@media (min-width:1200px){
+  .case:not(.case-fly-dubai) :is([style*="--framer-font-size:11px"],[style*="--framer-font-size: 11px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:12px!important}
+  .case-mobilecloud :is([style*="--framer-font-size:12px"],[style*="--framer-font-size: 12px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:14px!important}
+  .case:not(.case-fly-dubai) :is([style*="--framer-font-size:13px"],[style*="--framer-font-size: 13px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:14px!important}
+  .case :is([style*="--framer-font-size:14px"],[style*="--framer-font-size: 14px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:16px!important}
+  .case :is([style*="--framer-font-size:16px"],[style*="--framer-font-size: 16px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:20px!important}
+  .case :is([style*="--framer-font-size:24px"],[style*="--framer-font-size: 24px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:32px!important}
+  .case :is([style*="--framer-font-size:32px"],[style*="--framer-font-size: 32px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:52px!important}
+  .case :is([style*="--framer-font-size:44px"],[style*="--framer-font-size: 44px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:66px!important}
+  .case :is([style*="--framer-font-size:48px"],[style*="--framer-font-size: 48px"]):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:80px!important}
+  .case #main p.framer-text[style*="--font-selector"]:not([style*="--framer-font-size"]):not([style*="line-height:100%"]):not([style*="line-height: 100%"]):not(:has(a)):not(:is([data-framer-name^="Illustrative"][data-framer-name$="comparison"],[data-framer-name^="Concept "][data-framer-name$="screen"]) *){--framer-font-size:20px}
+}
+
+/* the site's top bar */
+.sitebar{position:fixed;z-index:60;top:0;left:0;right:0;height:46px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s-3);align-items:center;padding-inline:clamp(var(--s-4),2.2vw,var(--s-6));background:#E9DECE;color:#222222;border-bottom:1px solid #22222222;font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track)}
+.case .sitebar a{color:inherit;text-decoration:none}
+.case .sitebar a:hover,.case .sitebar a[aria-current]{color:#951427}
+.sitebar a:focus-visible{outline:2px solid #951427;outline-offset:3px}
+.sitebar>a{grid-column:1/4}
+.sitebar .role{grid-column:4/7;color:#54514A}
+.sitebar nav{grid-column:7/11;display:flex;gap:var(--s-4);white-space:nowrap}
+.sitebar .tools{grid-column:11/13;justify-self:end;display:flex;gap:var(--s-4)}
+.sitebar .theme{all:unset;cursor:pointer;text-transform:uppercase}
+.sitebar .theme:hover{color:#951427}
+.sitebar .theme:focus-visible{outline:2px solid #951427;outline-offset:3px}
+@media (max-width:860px){.sitebar{display:flex;gap:var(--s-3)}.sitebar .role,.sitebar .time,.sitebar .first{display:none}.sitebar nav{margin-left:auto;gap:var(--s-3)}
+.sitebar .theme{font-size:0;width:11px;height:11px;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}}
+
+/* their text is set in Alegreya, like the rest of the site. Other faces (Route 66 type specimens, mockups) stay. */
+.case #main{font-variant-numeric:lining-nums}
+.case #main [style*="Plus Jakarta"],.case #main [style*="Plus Jakarta"] *{--framer-font-family:"Alegreya",Georgia,serif!important;--framer-font-family-bold:"Alegreya",Georgia,serif!important;--framer-blockquote-font-family:"Alegreya",Georgia,serif!important}
+
+/* headlines and labels, marked by case.js */
+.case #main .t-head.t-head,.case #main .t-head.t-head *{font-family:"Stint Ultra Condensed",serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.035em!important}
+.case #main .t-head.t-head{--framer-font-size-scale:1.2;line-height:1.08!important}
+.case #main .t-label.t-label,.case #main .t-label.t-label *{font-family:"DM Mono",ui-monospace,monospace!important;font-weight:400!important;text-transform:uppercase;font-size:var(--t-label)!important;letter-spacing:var(--track)!important}
+
+/* Alegreya runs smaller than the face these pages were drawn in, so running text is set a touch larger */
+.case #main .t-body.t-body{--framer-font-size-scale:1.1}
+
+/* Route 66 was plain white; it sits on the same cream as the other case studies */
+html:not([data-theme=dark]) body.case-mobilecloud,html:not([data-theme=dark]) .case-mobilecloud #main>div,html:not([data-theme=dark]) .case-mobilecloud [data-framer-name="Main"]{background-color:#FFF8EB!important}
+
+/* scrollspy, top right */
+.spy{position:fixed;z-index:50;top:60px;right:14px;display:flex;flex-direction:column;align-items:flex-end;padding:var(--s-2) var(--s-3);font:400 var(--t-label)/1 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);color:#222222}
+.spy a{display:flex;align-items:center;justify-content:flex-end;gap:var(--s-3);height:var(--s-5);color:inherit;text-decoration:none;white-space:nowrap}
+.spy a span{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.spy a i{display:block;width:10px;height:1px;background:currentColor;transition:width .25s,opacity .25s}
+.spy a.on span{opacity:1;visibility:visible}
+.spy a.on i{width:24px;height:2px;opacity:1}
+.spy:hover a span,.spy:focus-within a span{opacity:1;visibility:visible}
+.spy a:hover,.spy a:hover i{opacity:1}
+/* no panel: each name takes its colour from whatever is behind it. Where it straddles the edge of a
+   panel it changes colour right at that edge (case.js sets l-dark, r-dark and --split) */
+.spy a{--li:#222222;--di:#F4E7DA;--l:var(--li);--r:var(--li);color:var(--r)}
+.spy a.on{--li:#951427;--di:#EFB5BD}
+[data-theme=dark] .spy a{--li:#F4E7DA;--di:#F4E7DA}
+[data-theme=dark] .spy a.on{--li:#EFB5BD;--di:#EFB5BD}
+.spy a.l-dark{--l:var(--di)}
+.spy a.r-dark{--r:var(--di)}
+.spy a span{background:linear-gradient(90deg,var(--l) var(--split,50%),var(--r) var(--split,50%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spy a:not(.on):hover i{width:16px}
+.spy a:focus-visible{outline:2px solid var(--spy);outline-offset:2px}
+@media (min-width:1560px){.spy a span{opacity:1;visibility:visible}.spy a.on span,.spy a:hover span{opacity:1}}
+@media (max-width:809.98px){.spy{display:none}}
+
+/* ---------- dark. case.js marks which Framer colours need swapping, these rules apply the swap ---------- */
+[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body.case,[data-theme=dark] .case #main{background-color:#5E0714!important}
+[data-theme=dark] [data-dbg]{background-color:var(--d-bg)!important}
+[data-theme=dark] [data-dfg]{color:var(--d-fg)!important;-webkit-text-fill-color:var(--d-fg)}
+[data-theme=dark] [data-dbd]{border-color:var(--d-bd)!important;--border-color:var(--d-bd)!important}
+[data-theme=dark] .sitebar{background:#5E0714;color:#F4E7DA;border-bottom-color:#F4E7DA2b}
+[data-theme=dark] .sitebar .role{color:#DDBDB4}
+[data-theme=dark] .case .sitebar a:hover,[data-theme=dark] .case .sitebar a[aria-current],[data-theme=dark] .sitebar .theme:hover{color:#EFB5BD}
+@media (max-width:340px){.sitebar,.sitebar nav{gap:var(--s-2)!important}}
+
+/* the top bar sits on the same cream as the case study, and Back uses the site's red */
+html:not([data-theme=dark]) .case .sitebar{background:#FFF8EB}
+/* and so does the phone menu that drops from it */
+html:not([data-theme=dark]) body.case>header.topbar{--m-paper:#FFF8EB}
+.case #main [data-framer-name="/ Context"] a[href="index.html#work"]{color:#951427!important;-webkit-text-fill-color:#951427!important}
+[data-theme=dark] .case #main [data-framer-name="/ Context"] a[href="index.html#work"]{color:#EFB5BD!important;-webkit-text-fill-color:#EFB5BD!important}
+
+/* slash labels follow the theme */
+.case #main .t-slash,.case #main .t-slash *{color:#951427!important;-webkit-text-fill-color:#951427!important}
+.case #main .t-slash.on-dark,.case #main .t-slash.on-dark *,[data-theme=dark] .case #main .t-slash,[data-theme=dark] .case #main .t-slash *{color:#EFB5BD!important;-webkit-text-fill-color:#EFB5BD!important}
+
+/* every other accent on a case study is the theme's too */
+body.case{--spy:#951427!important}
+[data-theme=dark] body.case{--spy:#EFB5BD!important}
+.case #main [data-acc-fg]{color:#951427!important;-webkit-text-fill-color:#951427!important}
+.case #main [data-acc-bg]{background-color:#951427!important}
+.case #main [data-acc-bd],.case #main [data-acc-bd]::after{border-color:#951427!important}
+.case #main [data-acc-fg=dark],[data-theme=dark] .case #main [data-acc-fg]{color:#EFB5BD!important;-webkit-text-fill-color:#EFB5BD!important}
+.case #main [data-acc-bg=dark],[data-theme=dark] .case #main [data-acc-bg]{background-color:#EFB5BD!important}
+.case #main [data-acc-bd=dark],.case #main [data-acc-bd=dark]::after,[data-theme=dark] .case #main [data-acc-bd],[data-theme=dark] .case #main [data-acc-bd]::after{border-color:#EFB5BD!important}
+.case #main a:hover,.case #main a:hover *{color:#951427!important;-webkit-text-fill-color:#951427!important}
+[data-theme=dark] .case #main a:hover,[data-theme=dark] .case #main a:hover *{color:#EFB5BD!important;-webkit-text-fill-color:#EFB5BD!important}
+
+/* Route 66 tone cards: every card in a row is as tall as the tallest */
+.case-mobilecloud #main div:has(>[data-framer-name="Article"]):has(>[data-framer-name="Article"]~[data-framer-name="Article"]){align-items:stretch!important}
+
+.case-mobilecloud #main .framer-1rbc3si{align-items:stretch!important}
+/* confidentiality note: the same warm panel on every case study, with even lines */
+.case-mobilecloud #main [data-framer-name="Background"]:has([data-framer-name*="Confidentiality note"]){background-color:#F7F0E2!important}
+[data-theme=dark] .case-mobilecloud #main [data-framer-name="Background"][data-dbg]:has([data-framer-name*="Confidentiality note"]){background-color:var(--d-bg)!important}
+.case #main [data-framer-name="Background"]:has([data-framer-name*="Confidentiality note"]) .framer-text{text-wrap:balance}
+.case-mobilecloud #main .framer-1rbc3si>[data-framer-name="Article"]{height:auto!important;align-self:stretch!important}
+.case #main [data-framer-name="Background"]:has([data-framer-name*="Confidentiality note"]) .framer-text{text-wrap:balance!important}
+/* below very wide screens the section name would lie on top of pictures, so it shows only on hover */
+@media (max-width:1439.98px){.spy a.on span{opacity:0;visibility:hidden}.spy:hover a span,.spy:focus-within a span{opacity:1;visibility:visible}}
+.case #main [data-framer-name="Background"]:has([data-framer-name*="Confidentiality note"]) .framer-text{white-space:normal!important}
+
+/* colour used inside icons */
+body.case{--case-accent:#951427}
+.case #main svg.on-dark,.case #main [data-framer-component-type="SVG"].on-dark,[data-theme=dark] body.case{--case-accent:#EFB5BD}
+.case #main [data-framer-name^="Illustrative"][data-framer-name$="comparison"] .framer-text{white-space:nowrap!important}
+
+/* result rows: the figure and both captions finish on the same line */
+@media (min-width:810px){.case-logistics #main :is(.framer-cgnw7t,.framer-uwrznx,.framer-ej3o0n){align-items:last baseline!important}}
+@media (min-width:810px){.case-logistics #main :is(.framer-cgnw7t,.framer-uwrznx,.framer-ej3o0n){padding-top:44px!important;padding-bottom:17px!important}}  /* equal room above and below the figures */
+
+/* the four steps on logistics: a hairline like the other dividers on dark panels, not a heavy accent bar */
+.case-logistics #main [data-framer-name="HorizontalBorder"][data-acc-bd]{--border-top-width:1px!important}
+.case-logistics #main [data-framer-name="HorizontalBorder"][data-acc-bd],.case-logistics #main [data-framer-name="HorizontalBorder"][data-acc-bd]::after{border-color:rgb(255 255 255 / .16)!important;border-top-width:1px!important}
+
+/* flydubai: dark and light sections share one 1040px column, so their left and right edges line up */
+@media (min-width:810px){
+.case-fly-dubai #main :is(.framer-d8ekji,.framer-jgl1zc,.framer-x946fr,.framer-1bpopxh,.framer-1q3hnu6,.framer-uk15gy){padding-left:max(var(--s-9),calc((100% - 1040px) / 2))!important;padding-right:max(var(--s-9),calc((100% - 1040px) / 2))!important}
+.case-fly-dubai #main .framer-r2ly59{width:calc(100% - 160px)!important;max-width:1040px!important}
+}
+
+/* flydubai: the Hypothesis to Iterate row reads at body size, not as a footnote */
+.case-fly-dubai #main .framer-inwwuj .framer-text{font-size:19px!important;line-height:1.4!important;white-space:nowrap!important}
+@media (max-width:809.98px){.case-fly-dubai #main .framer-inwwuj{flex-wrap:wrap!important;height:auto!important;row-gap:var(--s-3)!important}.case-fly-dubai #main .framer-inwwuj .framer-text{font-size:16px!important}}
+
+/* the floating Back, on screens with a margin to hold it; the one in the page keeps its space but steps aside */
+.backfloat{display:none}
+@media (min-width:810px){
+.backfloat{display:block;position:fixed;z-index:50;top:60px;left:12px;padding:var(--s-2);background:#FFF8EB;color:#951427;font:400 var(--t-label)/1 var(--font-label);letter-spacing:var(--track);text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.backfloat:hover{text-decoration:underline;text-underline-offset:.35em}
+.backfloat:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+[data-theme=dark] .backfloat{background:#5E0714;color:#EFB5BD}
+.case #main [data-framer-name="/ Context"]:has(a[href="index.html#work"]){visibility:hidden}
+}
+@media (min-width:1200px){.backfloat{left:calc(clamp(16px,2.2vw,32px) - 8px)}}
+/* Route 66: the visual language section keeps to the same column as the sections above it */
+@media (min-width:810px){
+.case-mobilecloud #main .framer-14k68vy{padding-inline:max(var(--s-9),calc((100% - 1040px)/2))!important}
+.case-mobilecloud #main .framer-14k68vy>*{width:100%!important;max-width:1040px!important}
+.case-mobilecloud #main .framer-yk0dyb,.case-mobilecloud #main .framer-li42zh{height:auto!important}
+.case-mobilecloud #main .framer-li42zh{width:100%!important;aspect-ratio:16/9}
+}

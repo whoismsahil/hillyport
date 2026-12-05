@@ -1,0 +1,82 @@
+/* footer, shared by every page including the case studies: visitors plant flowers on it */
+.end{--paper:#E9DECE;--ink:#222222;--accent:#951427;--accent-text:#951427;--side:clamp(16px,2.2vw,32px);
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:max(540px,calc(100svh - 45px));padding:clamp(var(--s-7),8vh,84px) var(--side) 0;background:var(--paper);color:var(--ink);border-top:1px solid #22222222;text-align:center;cursor:url(../assets/red/cursor-flower.svg) 13 12,crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.end *{box-sizing:border-box;margin:0;padding:0}
+.end a{color:inherit;text-decoration:none;cursor:pointer}
+.end a:focus-visible,.end button:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.end-bed{position:absolute;inset:0;pointer-events:none}
+.end-bed img{position:absolute;display:block;width:var(--w);height:auto;max-width:none;mix-blend-mode:multiply;translate:-50% -30%;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes grow{from{scale:0}}
+.end-bye{position:relative;z-index:1;font:400 var(--t-heading)/1.25 "Alegreya",Georgia,serif;pointer-events:none}
+.end-mid{position:relative;z-index:1;margin:auto 0;pointer-events:none}
+.end .end-hello{display:block;position:relative;font:400 clamp(100px,min(20vw,38svh),340px)/.9 "Stint Ultra Condensed",serif;letter-spacing:.06em;margin-right:-.06em;text-transform:uppercase;white-space:nowrap;color:var(--accent);transition:color .25s}
+.end .end-hello::before{content:"";position:absolute;inset:.095em .06em .108em 0;pointer-events:auto;cursor:pointer}
+.end .end-hello:hover,.end .end-hello:focus-visible{color:var(--ink)}
+.end-tools{position:relative;z-index:1;display:flex;align-items:center;gap:var(--s-5);margin-bottom:clamp(var(--s-4),5vh,var(--s-7));font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track)}
+.end .end-tools button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 var(--s-1);cursor:pointer}
+.end .end-tools button:hover{color:var(--accent-text)}
+.end .end-tools [data-plant]{min-width:12ch;text-align:center}
+.end .end-tools [data-clear]{position:absolute;right:100%;margin-right:var(--s-5)}
+.end-tools span{position:absolute;left:100%;margin-left:var(--s-5);white-space:nowrap}
+.end-base{position:relative;z-index:1;align-self:stretch;display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s-3) var(--s-5);padding:0 0 var(--s-4);font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track)}
+.end-base nav{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5)}
+.end-base a:hover{color:var(--accent-text,var(--accent))}
+@media (max-width:860px){.end .end-hello{font-size:40vw;white-space:normal;line-height:.88}.end .end-hello::before{inset:.085em .06em .099em 0}.end-base{justify-content:center}.end-bed img{width:calc(var(--w) * .7)}.end .end-tools [data-clear]{margin-right:var(--s-4)}.end .end-tools span{margin-left:var(--s-4)}}
+@media (prefers-reduced-motion:reduce){.end-bed img{animation:none}}
+
+:root[data-theme=dark] .end{--paper:#5E0714;--ink:#F4E7DA;--accent:#EFB5BD;--accent-text:#EFB5BD;border-top-color:#F4E7DA2b}
+[data-theme=dark] .end-bed img{mix-blend-mode:screen}
+:root[data-theme=dark] .end{cursor:url(../assets/pink/cursor-flower.svg) 13 12,crosshair}
+
+/* the drawn arrow beside links that leave the site */
+.ne{display:inline-block;width:.62em;height:.62em;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square;overflow:visible}
+
+/* ---------- phone menu ---------- */
+body>header.topbar .menu,body>header.topbar nav .in-menu,body>header.topbar nav .home{display:none}
+@media (max-width:860px){
+body>header.topbar{--m-paper:#E9DECE;--m-ink:#222222;--m-accent:#951427;--m-line:#22222222;display:flex;align-items:center;justify-content:space-between;min-height:46px;height:46px;padding-block:0}
+:root[data-theme=dark] body>header.topbar{--m-paper:#5E0714;--m-ink:#F4E7DA;--m-accent:#EFB5BD;--m-line:#F4E7DA2b}
+body>header.topbar .first{display:inline}
+body>header.topbar .meta,body>header.topbar .tools{display:none}
+body>header.topbar .menu{all:unset;display:block;cursor:pointer;margin-left:auto;padding:14px 0 14px 24px;font:inherit;text-transform:uppercase}
+body>header.topbar .menu:focus-visible{outline:2px solid var(--m-accent)}
+body>header.topbar.open{background:var(--m-paper);color:var(--m-ink);border-bottom-color:var(--m-line)}
+body>header.topbar.open>a,body>header.topbar.open .menu{color:var(--m-ink)}
+body>header.topbar nav{position:absolute;left:0;right:0;top:100%;height:calc(100svh - 46px);height:calc(100dvh - 46px);margin:0;padding:var(--s-5) clamp(var(--s-4),2.2vw,var(--s-6)) var(--s-6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);overflow-y:auto;background:var(--m-paper);color:var(--m-ink);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1) .08s,visibility 0s .53s}
+body>header.topbar.open nav{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s}
+/* the panel wipes down, then the links rise one after another */
+body>header.topbar nav>*{opacity:0;translate:0 24px;transition:opacity .15s,translate .3s}
+body>header.topbar.open nav>*{opacity:1;translate:0 0;transition:opacity .4s var(--d),translate .65s cubic-bezier(.2,.9,.2,1) var(--d)}
+body>header.topbar nav>:nth-child(1){--d:.2s}body>header.topbar nav>:nth-child(2){--d:.26s}body>header.topbar nav>:nth-child(3){--d:.32s}body>header.topbar nav>:nth-child(4){--d:.38s}body>header.topbar nav>:nth-child(5){--d:.44s}body>header.topbar nav>:nth-child(6){--d:.5s}
+body>header.topbar nav a{font:400 var(--t-menu)/1.9 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);color:var(--m-ink)}
+body>header.topbar nav .home{display:block}
+body>header.topbar nav a[aria-current]{color:var(--m-accent)}
+body>header.topbar nav .in-menu{all:unset;display:block;cursor:pointer;margin-top:auto;align-self:stretch;padding:var(--s-4) 0 0;border-top:1px solid var(--m-line);font:400 14px/1.4 "DM Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--m-ink)}
+body>header.topbar nav .in-menu::after{content:" mode"}
+}
+@media (max-width:860px){
+.end .end-tools span{font-size:0}
+.end .end-tools span::after{content:attr(data-n);font-size:var(--t-label)}
+}
+
+@media (prefers-reduced-motion:reduce){body>header.topbar nav,body>header.topbar nav>*{transition:none!important}}
+
+/* ---------- moving between pages ---------- */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+html:not(.theming) header{view-transition-name:topbar}
+html:not(.theming)::view-transition-group(topbar){z-index:2;animation-duration:.2s}
+html:not(.theming)::view-transition-old(root){animation:page-out .22s ease-in both;mix-blend-mode:normal}
+html:not(.theming)::view-transition-new(root){animation:page-in .25s ease-out .14s both;mix-blend-mode:normal}
+}
+@keyframes page-out{to{opacity:0;translate:0 -18px}}
+@keyframes page-in{from{opacity:0}}
+/* held back until the entrance is set up (footer.js); shows by itself if that never happens */
+html.arrive main,html.arrive #main{opacity:0;animation:arrive-anyway 0s 2.5s forwards}
+@keyframes arrive-anyway{to{opacity:1}}
+/* same for the top bar on a reload or first visit */
+html.barin:not(.barred) body>header{opacity:0;animation:arrive-anyway 0s 2.5s forwards}
+
+/* ---------- switching light and dark ---------- */
+html.theming::view-transition-old(root),html.theming::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.theming *{transition-property:none!important}

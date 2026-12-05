@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Design system. Every page loads this first; sizes are changed here only.
+   Colours live with the themes in style.css.
+   ==========================================================================
+
+   Three faces
+     display  Stint Ultra Condensed   page and section headlines
+     text     Alegreya                headings, titles, reading
+     label    DM Mono                 navigation, labels, text buttons (always capitals)
+
+   Type scale            desktop        phone      used for
+     --t-label           12             13         nav, labels, text buttons, footer links
+     --t-menu            -              28         the phone menu's links
+     --t-small           15             15         captions
+     --t-body            18             17         reading text
+     --t-title           22             20         card and item titles
+     --t-heading         22 to 36       20 to 28   section headings, intro lines
+     --t-section         52 to 132      Stint section headlines
+     --t-statement       18 to 22       18 to 22   the typed lines on Home, Good design, step titles
+     --t-lead            24 to 40       22 to 30   the two lines around the home headline
+
+   Spacing scale         --s-1 to --s-13
+     4  8  12  16  24  32  48  64  80  96  128  160  240
+     --s-9 (80) is the gap around a case study section.
+     Margins, padding and gaps use these. The exceptions are measured pieces:
+     the 46px header, the inspect panel and baseline fixes.
+
+   Components
+     .tlink              the one text button: label type with a rule underneath
+     .blow-tag           the small tag that follows or hangs under something on hover
+     hover               label-type links and buttons turn the accent colour and
+                         decode their letters (the code is at the end of footer.js)
+   ========================================================================== */
+:root{
+  --font-label:"DM Mono",ui-monospace,monospace;
+  --t-label:12px;
+  --t-menu:28px;
+  --track:.06em;
+  --t-small:15px;
+  --t-body:18px;
+  --t-title:22px;
+  --t-heading:clamp(22px,2.4vw,36px);
+  --t-section:clamp(52px,8vw,132px);
+  --t-statement:clamp(18px,1.5vw,22px);
+  --t-lead:clamp(24px,min(2.8vw,4.4vh),40px);
+  --s-1:4px;
+  --s-2:8px;
+  --s-3:12px;
+  --s-4:16px;
+  --s-5:24px;
+  --s-6:32px;
+  --s-7:48px;
+  --s-8:64px;
+  --s-9:80px;
+  --s-10:96px;
+  --s-11:128px;
+  --s-12:160px;
+  --s-13:240px;
+}
+@media (max-width:860px){
+  :root{--t-label:13px;--t-body:17px;--t-title:20px;--t-heading:clamp(20px,5.8vw,28px);--t-statement:clamp(18px,5.6vw,22px);--t-lead:clamp(22px,min(6.6vw,3.8vh),30px)}
+}
+
+/* the text button */
+.tlink{display:inline-block;font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);color:inherit;text-decoration:none;padding:0 0 var(--s-1);border:0;border-bottom:1px solid currentColor;background:none;cursor:pointer;transition:color .2s}
+html .tlink:hover,html .tlink:focus-visible{color:var(--accent-text,var(--accent))}
+
+/* the hover tag */
+.blow-tag{position:fixed;left:0;top:0;z-index:55;pointer-events:none;background:var(--ink,#222222);color:var(--paper,#E9DECE);padding:8px 10px;font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);white-space:nowrap;opacity:0;transition:opacity .15s}
+.blow-tag.on{opacity:1}
+.blow-tag.two{white-space:pre;line-height:1.6}
+[data-theme=dark] .blow-tag{background:var(--ink,#F4E7DA);color:var(--paper,#5E0714)}
