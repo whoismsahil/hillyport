@@ -23,9 +23,9 @@ BOOT = "\n".join((
     '<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>',
     '<script>if((performance.getEntriesByType("navigation")[0]||0).type==="reload"){history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);addEventListener("load",()=>setTimeout(()=>{scrollTo({top:0,behavior:"instant"});dispatchEvent(new Event("resize"));history.scrollRestoration="auto"},30))}</script>'))
 
-def img(i, w=2048):
+def img(i):
     ext = "webp" if i.startswith(("TKIz", "kCQi")) else "png"
-    return f"images/{i}-{w}.{ext}"
+    return f"images/{i}.{ext}"
 
 RESUME = "https://drive.google.com/file/d/1SSH0gPPbsS-Fti1HHiSUk6SV417eMVhM/view?usp=sharing"
 LINKEDIN = "https://www.linkedin.com/in/sahildesign"
@@ -180,9 +180,9 @@ def home():
     cards, rows = "", ""
     covers = ""
     for n, x in enumerate(PROJECTS, 1):
-        cards += f'<a class="card c-{x["file"][:-5]}" style="--r:1.3333" href="{x["file"]}" aria-label="View case study: {x["title"]}"><span class="info"><strong>{x["title"]}</strong><span class="mono">{x["name"]} · {x["tag"]}</span></span><span class="frame"><img src="{x.get("art") or img(x["cover"], 2048)}" alt=""><span class="view mono"><span>View case study →</span></span></span></a>'
+        cards += f'<a class="card c-{x["file"][:-5]}" style="--r:1.3333" href="{x["file"]}" aria-label="View case study: {x["title"]}"><span class="info"><strong>{x["title"]}</strong><span class="mono">{x["name"]} · {x["tag"]}</span></span><span class="frame"><img src="{x.get("art") or img(x["cover"])}" alt=""><span class="view mono"><span>View case study →</span></span></span></a>'
         rows += f'<li><a href="{x["file"]}">{x["name"]} <span>({n:02})</span></a></li>'
-        covers += f'<a href="{x["file"]}" tabindex="-1" aria-hidden="true"><img class="c-{x["file"][:-5]}" src="{x.get("art") or img(x["cover"], 2048)}" alt=""><span class="view mono"><span>View case study →</span></span></a>'
+        covers += f'<a href="{x["file"]}" tabindex="-1" aria-hidden="true"><img class="c-{x["file"][:-5]}" src="{x.get("art") or img(x["cover"])}" alt=""><span class="view mono"><span>View case study →</span></span></a>'
     shots = "".join(petals(n, k) for n, k in enumerate(("tulip", "poppy", "lily", "cosmos"), 1))
     page("index.html", "Mohammad Sahil · Product / Visual Designer", f'''
 <div class="loader mono" role="status" aria-label="Loading">{dandelion()}</div>
