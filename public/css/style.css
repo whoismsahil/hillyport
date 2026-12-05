@@ -96,7 +96,8 @@ header button[aria-pressed=true]{color:var(--accent-text)}
 .aside:first-child{margin-bottom:var(--s-7)}
 .aside:last-child{margin-top:var(--s-7)}
 .big{margin-block:-.1em}
-@media (max-width:860px){.big{font-size:21vw}}
+/* on phones the words around the big title are the same size as the typed lines and the statement */
+@media (max-width:860px){.big{font-size:21vw}.aside{font-size:var(--t-statement);line-height:1.28}}
 /* CHARACTER: off the line on purpose, straight while you hold the pointer on a letter */
 .char i{transition:translate .6s cubic-bezier(.2,1.5,.4,1),rotate .6s cubic-bezier(.2,1.5,.4,1)}
 .big.open .char i{translate:0 var(--dy,0);rotate:var(--r,0deg)}
