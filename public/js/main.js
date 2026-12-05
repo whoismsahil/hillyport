@@ -812,7 +812,7 @@ if(st&&!calm){
   section.classList.add('live');
   // scroll positions, counted in screen heights from where typing begins
   const START=.55,FIRST=1.9,EACH=.5;
-  let on=0;
+  let on=0,up=false;
   const place=()=>{
     const pad=parseFloat(getComputedStyle($('header')).paddingLeft),wideScreen=innerWidth>860;
     const anchor=wideScreen?innerWidth/2:pad,wide=$('.sbody',track).offsetWidth+(wideScreen?96:48);
@@ -832,11 +832,12 @@ if(st&&!calm){
     const u=(innerHeight*START-section.getBoundingClientRect().top)/innerHeight;
     const count=Math.round(Math.min(1,Math.max(0,u/1.3))*chars.length);
     chars.forEach((s,i)=>s.style.opacity=i<count?1:0);
-    // while the steps are away the words sit in the middle of the screen
-    const drop=st.parentElement.clientHeight/2-(st.offsetTop+st.offsetHeight/2);
-    const lift=Math.min(1,Math.max(0,(u-1.35)/.35));
-    st.style.transform=`translateY(${drop*(1-lift*lift*(3-2*lift))}px)`;
-    track.classList.toggle('wait',u<1.65);
+    // while the steps are away the words sit in the middle of the screen. The move up is one glide
+    // of its own, however fast the page is scrolled, and the steps fade in as it settles
+    up=u>(up?1.38:1.45);
+    const drop=up?0:st.parentElement.clientHeight/2-(st.offsetTop+st.offsetHeight/2);
+    st.style.transform=`translateY(${drop}px)`;
+    track.classList.toggle('wait',!up);
     goal=Math.min(n-1,Math.max(0,Math.round((u-FIRST)/EACH)));
     walk1();
   };
@@ -878,6 +879,8 @@ if(st&&!calm){
   addEventListener('scroll',read,{passive:true});
   addEventListener('resize',()=>{place();read()});
   document.fonts.ready.then(()=>{place();read()});place();read();
+  // glide only from here on, so the words don't slide into place as the page opens
+  requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add('glide')));
 }
 
 // coming to the home page from another one: no loader, but the flowers still grow in
