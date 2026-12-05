@@ -169,7 +169,7 @@ PROJECTS = [
        title="From Mobile Cloud to AI Infrastructure Cloud", cover="NweewBX64Ku7aAbfVHBy6cY60",
        art="images/oTEYM1I1mMqOCXJ1Q9koYvijQoY.gif"),
   # art= replaces the cover with a different picture on Home
-  dict(file="logistics.html", name="Enterprise logistics", tag="Product design · 500k+ users",
+  dict(file="logistics.html", name="Logistics Portal", tag="Product design · 500k+ users",
        title="Redesigning the logistics experience for 500k+ users", cover="08RFwbaiKzh5gmM5umZHTZomZk8"),
   dict(file="designsystem.html", name="Design system", tag="6 months",
        title="Two products. One shared language.", cover="YRHmflVQVWRL0PjqZAVYih9Y"),
