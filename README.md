@@ -5,7 +5,7 @@ A static site: HTML, CSS and plain JavaScript. No framework and nothing to insta
 ## Folders
 
 - `public/` is the website. Vercel serves this folder.
-  - `css/`, `js/`, `fonts/`, `assets/` are edited directly.
+  - `css/`, `js/`, `fonts/`, `assets/`, `images/` are edited directly.
   - `index.html`, `playground.html` and `about.html` are generated, so edit `src/build.py` instead.
   - the four case study pages are edited directly.
 - `src/` has `build.py`, which makes the pages and keeps the shared top bar and footer in step.

@@ -15,7 +15,7 @@ ROOT = SRC.parent / "public"
 # changes whenever a stylesheet or script does, so browsers fetch the new one
 VERSION = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([*ROOT.glob("css/*.css"), *ROOT.glob("js/*.js")]))).hexdigest()[:10]
 FONTS = "".join(f'<link rel="preload" href="fonts/{f}-latin.woff2" as="font" type="font/woff2" crossorigin>' for f in ("stint-ultra-condensed", "alegreya", "dm-mono")) + f'<link rel="stylesheet" href="css/fonts.css?v={VERSION}">'
-ICON = "https://framerusercontent.com/images/HjzQwxMKYuc80ofKvvV9l9e4M.jpeg"
+ICON = "images/HjzQwxMKYuc80ofKvvV9l9e4M.jpeg"
 # runs before anything paints: entrance animations, saved theme, and a reload starting at the top
 BOOT = "\n".join((
     "<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('arrive')</script>",
@@ -25,7 +25,7 @@ BOOT = "\n".join((
 
 def img(i, w=2048):
     ext = "webp" if i.startswith(("TKIz", "kCQi")) else "png"
-    return f"https://framerusercontent.com/images/{i}.{ext}?scale-down-to={w}"
+    return f"images/{i}-{w}.{ext}"
 
 RESUME = "https://drive.google.com/file/d/1SSH0gPPbsS-Fti1HHiSUk6SV417eMVhM/view?usp=sharing"
 LINKEDIN = "https://www.linkedin.com/in/sahildesign"
@@ -159,7 +159,7 @@ def page(file, title, body, desc="Mohammad Sahil, product and visual designer.")
 PROJECTS = [
   dict(file="mobilecloud.html", name="Route 66", tag="Design direction · AI infrastructure",
        title="From Mobile Cloud to AI Infrastructure Cloud", cover="NweewBX64Ku7aAbfVHBy6cY60",
-       art="https://framerusercontent.com/images/oTEYM1I1mMqOCXJ1Q9koYvijQoY.gif"),
+       art="images/oTEYM1I1mMqOCXJ1Q9koYvijQoY.gif"),
   # art= replaces the cover with a different picture on Home
   dict(file="logistics.html", name="Enterprise logistics", tag="Product design · 500k+ users",
        title="Redesigning the logistics experience for 500k+ users", cover="08RFwbaiKzh5gmM5umZHTZomZk8"),
@@ -167,7 +167,7 @@ PROJECTS = [
        title="Two products. One shared language.", cover="YRHmflVQVWRL0PjqZAVYih9Y"),
   dict(file="fly-dubai.html", name="flydubai", tag="Independent UX exploration · Q4 2025",
        title="Exploring opportunities in flydubai's booking experience", cover="4QIupU19DvT1c01WSuK2PSNWgk",
-       art="https://framerusercontent.com/images/D9um2AcW1Oz7LC7CEdq56Yy7uIM.png"),
+       art="images/D9um2AcW1Oz7LC7CEdq56Yy7uIM.png"),
 ]
 # vibecoded projects, shown on the Playground tab in this order
 PLAY = [
@@ -283,7 +283,7 @@ def about():
     <h1 aria-label="I'm a little obsessive about the details, sometimes probably more than I should."><span class="ab-line">I'm a little</span> <span class="ab-giant">Obsessive</span> <span class="ab-line">about the details, sometimes<br> probably more than I should.</span></h1>
   </div>
 </section>
-<figure class="ab-photo"><img class="me" src="https://framerusercontent.com/images/HjzQwxMKYuc80ofKvvV9l9e4M.jpeg" alt="Mohammad Sahil" width="400" height="400"></figure>
+<figure class="ab-photo"><img class="me" src="images/HjzQwxMKYuc80ofKvvV9l9e4M.jpeg" alt="Mohammad Sahil" width="400" height="400"></figure>
 <section class="ab-story">
   <h2 class="ab-head">Messy in, clear out.</h2>
   <p data-words>I enjoy taking messy ideas, complicated workflows, and half-formed problems and turning them into products that feel simple, clear, and intentional. I care deeply about UI, design systems, interaction, and the tiny details that make an experience feel just right.</p>
