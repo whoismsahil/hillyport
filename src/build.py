@@ -172,7 +172,7 @@ PROJECTS = [
   dict(file="logistics.html", name="Logistics Portal", tag="Product design - 500k+ users",
        title="Redesigning the logistics experience for 500k+ users", cover="08RFwbaiKzh5gmM5umZHTZomZk8"),
   dict(file="designsystem.html", name="Design system", tag="6 months",
-       title="Standardising the Design System of a ~$45b company.", cover="YRHmflVQVWRL0PjqZAVYih9Y"),
+       title="Standardising the Design System of a ~$43B company.", cover="YRHmflVQVWRL0PjqZAVYih9Y"),
   dict(file="fly-dubai.html", name="flydubai", tag="Independent UX exploration - Q4 2025",
        title="Exploring opportunities in flydubai's booking experience", cover="4QIupU19DvT1c01WSuK2PSNWgk",
        art="images/D9um2AcW1Oz7LC7CEdq56Yy7uIM.png"),
