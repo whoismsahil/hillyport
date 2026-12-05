@@ -165,15 +165,15 @@ def page(file, title, body, desc="Mohammad Sahil, product and visual designer.")
 
 # ---------- projects ----------
 PROJECTS = [
-  dict(file="mobilecloud.html", name="Route 66", tag="Design direction · AI infrastructure",
+  dict(file="mobilecloud.html", name="Route 66", tag="Design direction - AI infrastructure",
        title="From Mobile Cloud to AI Infrastructure Cloud", cover="NweewBX64Ku7aAbfVHBy6cY60",
        art="images/oTEYM1I1mMqOCXJ1Q9koYvijQoY.gif"),
   # art= replaces the cover with a different picture on Home
-  dict(file="logistics.html", name="Logistics Portal", tag="Product design · 500k+ users",
+  dict(file="logistics.html", name="Logistics Portal", tag="Product design - 500k+ users",
        title="Redesigning the logistics experience for 500k+ users", cover="08RFwbaiKzh5gmM5umZHTZomZk8"),
   dict(file="designsystem.html", name="Design system", tag="6 months",
-       title="Two products. One shared language.", cover="YRHmflVQVWRL0PjqZAVYih9Y"),
-  dict(file="fly-dubai.html", name="flydubai", tag="Independent UX exploration · Q4 2025",
+       title="Standardising the Design System of a ~$45b company.", cover="YRHmflVQVWRL0PjqZAVYih9Y"),
+  dict(file="fly-dubai.html", name="flydubai", tag="Independent UX exploration - Q4 2025",
        title="Exploring opportunities in flydubai's booking experience", cover="4QIupU19DvT1c01WSuK2PSNWgk",
        art="images/D9um2AcW1Oz7LC7CEdq56Yy7uIM.png"),
 ]
@@ -188,7 +188,7 @@ def home():
     cards, rows = "", ""
     covers = ""
     for n, x in enumerate(PROJECTS, 1):
-        cards += f'<a class="card c-{x["file"][:-5]}" style="--r:1.3333" href="{x["file"]}" aria-label="View case study: {x["title"]}"><span class="info"><strong>{x["title"]}</strong><span class="mono">{x["name"]} · {x["tag"]}</span></span><span class="frame"><img src="{x.get("art") or img(x["cover"])}" alt=""><span class="view mono"><span>View case study →</span></span></span></a>'
+        cards += f'<a class="card c-{x["file"][:-5]}" style="--r:1.3333" href="{x["file"]}" aria-label="View case study: {x["title"]}"><span class="info"><strong>{x["title"]}</strong><span class="mono">{x["name"]} - {x["tag"]}</span></span><span class="frame"><img src="{x.get("art") or img(x["cover"])}" alt=""><span class="view mono"><span>View case study →</span></span></span></a>'
         rows += f'<li><a href="{x["file"]}">{x["name"]} <span>({n:02})</span></a></li>'
         covers += f'<a href="{x["file"]}" tabindex="-1" aria-hidden="true"><img class="c-{x["file"][:-5]}" src="{x.get("art") or img(x["cover"])}" alt=""><span class="view mono"><span>View case study →</span></span></a>'
     shots = "".join(petals(n, k) for n, k in enumerate(("tulip", "poppy", "lily", "cosmos"), 1))
