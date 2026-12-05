@@ -769,7 +769,17 @@ if(pin){
     if(was>=0&&!calm)turn(covers[i],covers[was],Math.sign(i-was));
     scramble(links[i]);
   };
-  const follow=()=>{if(!hold&&index.offsetHeight)show(Math.min(n-1,Math.floor(progress(index)*n)))};
+  // a fast scroll still goes through the names one by one, each staying long enough to be seen
+  const DWELL=420;
+  let turned=0,waiting=0;
+  const follow=()=>{
+    if(hold||waiting||!index.offsetHeight)return;
+    const goal=Math.min(n-1,Math.floor(progress(index)*n));
+    if(goal===active)return;
+    const rest=turned+DWELL-performance.now();
+    if(rest>0){waiting=setTimeout(()=>{waiting=0;follow()},rest);return}
+    turned=performance.now();show(active+Math.sign(goal-active));follow();
+  };
   links.forEach((a,i)=>{
     a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;if(i===active)scramble(a);else show(i)}});
     a.addEventListener('pointerleave',()=>hold=false);

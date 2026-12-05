@@ -165,7 +165,7 @@ header button[aria-pressed=true]{color:var(--accent-text)}
 @media (hover:none){.card .view{opacity:1;background:none;place-items:end start;padding:var(--s-2)}.card .view>span{transform:none;padding:var(--s-2) var(--s-3)}}
 
 /* index: one list, the cover follows the active row */
-.index{display:none;position:relative;height:calc(100svh + var(--n)*45vh)}
+.index{display:none;position:relative;height:calc(100svh + var(--n)*90vh)}
 .ipin{position:sticky;top:98px;height:calc(100svh - 98px);overflow:hidden}
 .icovers{position:absolute;left:var(--pad);bottom:24px;width:min(46vw,(100svh - 180px)*1.6);aspect-ratio:16/10}
 .icovers .view{position:absolute;inset:0;display:grid;place-items:center;background:#11111173;color:#222222;opacity:0;transition:opacity .25s}
