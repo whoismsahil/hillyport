@@ -1039,7 +1039,7 @@ if(location.hash)addEventListener('load',()=>document.getElementById(location.ha
   word.replaceChildren(...letters);
   word.classList.add('live');
   const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>v*v*(3-2*v);
-  let tall=1,small=1,lift=0,p=0,raf=0,last=0;
+  let tall=1,small=1,lift=0,drop=0,p=0,raf=0,last=0;
   const measure=()=>{
     letters.forEach(l=>l.style.transform='');
     const style=getComputedStyle(word),c=document.createElement('canvas').getContext('2d');
@@ -1049,20 +1049,31 @@ if(location.hash)addEventListener('load',()=>document.getElementById(location.ha
     const probe=document.createElement('b');
     probe.style.cssText='display:inline-block;width:0;height:0';
     letters[0].append(probe);
-    const middle=probe.getBoundingClientRect().top-cap/2,inLetter=middle-letters[0].getBoundingClientRect().top;
+    const inLetter=probe.getBoundingClientRect().top-cap/2-letters[0].getBoundingClientRect().top;
     probe.remove();
+    // read from the layout, which the letters' fly-in doesn't move
     const box=back.getBoundingClientRect();
-    lift=box.top+box.height/2-middle;
+    lift=box.height/2-(letters[0].offsetTop+inLetter);
     small=desk.matches?1:1.26;
     // it starts at the height the title has always had
     tall=desk.matches?1.9:2.4;
+    // on a short, wide screen that would run into the headline: start lower, and shorter only if it must
+    drop=0;
+    if(desk.matches){
+      const line=$('.pg-line'),roof=line.offsetTop+line.offsetHeight+24,floor=box.height-16,mid=box.height/2;
+      if(mid-cap*tall/2<roof){
+        tall=Math.max(small,Math.min(tall,(floor-roof)/cap));
+        drop=Math.max(0,Math.min(roof+cap*tall/2,floor-cap*tall/2)-mid);
+      }
+    }
     letters.forEach(l=>l.style.transformOrigin=`50% ${inLetter}px`);
   };
   const draw=()=>{
     const step=.5/letters.length;
     letters.forEach((l,i)=>{
       const t=ease(clamp((p-i*step)/.5));
-      l.style.transform=`translateY(${lift}px) scaleY(${tall+(small-tall)*t})`;
+      // a lowered title rises back to the middle as it comes down to size
+      l.style.transform=`translateY(${lift+drop*(1-t)}px) scaleY(${tall+(small-tall)*t})`;
     });
   };
   // the whole word has come down after about a screen and a half of scrolling
@@ -1102,10 +1113,10 @@ if(location.hash)addEventListener('load',()=>document.getElementById(location.ha
     const probe=document.createElement('b');
     probe.style.cssText='display:inline-block;width:0;height:0';
     letters[0].append(probe);
-    const middle=probe.getBoundingClientRect().top-cap/2,inLetter=middle-letters[0].getBoundingClientRect().top;
+    const inLetter=probe.getBoundingClientRect().top-cap/2-letters[0].getBoundingClientRect().top;
     probe.remove();
     const box=pin.getBoundingClientRect();
-    lift=box.top+box.height/2-middle;
+    lift=box.height/2-(letters[0].offsetTop+inLetter);
     tall=Math.max(1,box.height*.88/cap);
     letters.forEach(l=>l.style.transformOrigin=`50% ${inLetter}px`);
   };

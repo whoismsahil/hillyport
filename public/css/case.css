@@ -71,7 +71,8 @@ html:not([data-theme=dark]) body.case-mobilecloud,html:not([data-theme=dark]) .c
 .spy a span{background:linear-gradient(90deg,var(--l) var(--split,50%),var(--r) var(--split,50%));-webkit-background-clip:text;background-clip:text;color:transparent}
 .spy a:not(.on):hover i{width:16px}
 .spy a:focus-visible{outline:2px solid var(--spy);outline-offset:2px}
-@media (min-width:1560px){.spy a span{opacity:1;visibility:visible}.spy a.on span,.spy a:hover span{opacity:1}}
+/* from laptop width up there is room beside the page for every name */
+@media (min-width:1440px){.spy a span{opacity:1;visibility:visible}.spy a.on span,.spy a:hover span{opacity:1}}
 @media (max-width:809.98px){.spy{display:none}}
 
 /* ---------- dark. case.js marks which Framer colours need swapping, these rules apply the swap ---------- */
