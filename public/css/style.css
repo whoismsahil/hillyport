@@ -187,7 +187,10 @@ body.list .reel{display:none}
 body.list .index{display:block}
 
 /* playground: the title stays put while the work floats up over it */
-.pg{position:relative;height:var(--tall);overflow:clip}
+.pg{position:relative;height:calc(var(--tall) + 100svh);overflow:clip}
+.pg.receding{background:#111111}
+[data-theme=dark] .pg.receding{background:#1f0208}
+.pg-back{background:var(--paper);transform-origin:50% 50%;will-change:transform}
 .pg-back{position:sticky;top:46px;height:calc(100svh - 46px);display:flex;align-items:center;justify-content:center;pointer-events:none}
 .pg-title{white-space:nowrap;font:400 clamp(90px,23vw,400px)/.9 "Stint Ultra Condensed",serif;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);scale:1 1.9;-webkit-user-select:none;user-select:none}
 .pg-title.live{scale:none}
@@ -212,7 +215,7 @@ body.list .index{display:block}
 .pg{height:auto;overflow:clip}
 .pg-title{font-size:19.5vw;scale:1 2.4}
 .pg-back{margin-bottom:calc(46px - 100svh)}
-.pgrid{position:relative;display:grid;grid-template-columns:1fr;gap:var(--s-5);padding:var(--s-6) var(--pad) var(--s-10)}
+.pgrid{position:relative;display:grid;grid-template-columns:1fr;gap:var(--s-5);padding:var(--s-6) var(--pad) calc(var(--s-10) + 100svh)}
 .pg .pcard{position:relative;left:auto;top:auto;width:auto;margin:0;cursor:auto}
 .pcard .float{padding:var(--s-2)}
 .cap{inset:6px}
@@ -402,3 +405,34 @@ html{scroll-behavior:auto}
 @media (max-width:860px){.statement .spin{height:calc(100svh - 46px);height:calc(100lvh - 46px)}
 /* the link that arrives with the last step hangs below, so it doesn't push the group up before then */
 .statement.live .more{margin-bottom:calc(-1 * (var(--s-6) + 28px))}}
+
+/* playground: Human to Rocky. One screen on the same dark ground as the work section; the page fades into it */
+.rocky{--fg:#E9DECE;--bg:#111111;--hi:#EFB5BD;position:relative;z-index:2;margin-top:-100svh;box-shadow:0 -18px 48px #0000001f;background:var(--bg);color:var(--fg);min-height:100svh;display:grid;grid-template-rows:auto auto minmax(160px,1fr) auto;row-gap:var(--s-5);padding:calc(46px + var(--s-6)) var(--pad) var(--s-5)}
+[data-theme=dark] .rocky{--fg:#F4E7DA;--bg:#36030B}
+.rocky h2{font:400 var(--t-section)/.9 "Stint Ultra Condensed",serif;text-transform:uppercase;letter-spacing:.05em;color:var(--hi)}
+.rk-note{max-width:30em;font-size:var(--t-statement);line-height:1.3;color:color-mix(in srgb,var(--fg) 78%,transparent);text-wrap:balance}
+.rk-two{display:grid;grid-template-columns:1fr 1fr;min-height:0;border:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}
+.rk-two>div{display:flex;flex-direction:column;min-width:0;min-height:0;padding:var(--s-5)}
+.rk-two>div+div{border-left:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}
+.rk-lab{display:block;font:400 var(--t-label)/1 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);margin-bottom:var(--s-3);color:color-mix(in srgb,var(--fg) 60%,transparent)}
+.rocky textarea,.rk-out{flex:1;min-height:0;overflow:auto;font:400 var(--t-heading)/1.25 var(--serif)}
+.rocky textarea{all:unset;box-sizing:border-box;flex:1;min-height:0;overflow:auto;white-space:pre-wrap;font:400 var(--t-heading)/1.25 var(--serif);color:var(--fg)}
+.rocky textarea::placeholder{color:color-mix(in srgb,var(--fg) 35%,transparent)}
+.rocky textarea{caret-color:var(--hi)}
+.rk-two>div{transition:background-color .3s,box-shadow .3s}
+.rk-two>div:first-child:focus-within{background:color-mix(in srgb,var(--fg) 6%,transparent);box-shadow:inset 0 2px 0 var(--hi)}
+.rk-two>div:first-child:focus-within .rk-lab{color:var(--hi)}
+.rk-out{color:var(--hi)}
+.rk-out p+p{margin-top:.4em}
+.rk-ph{color:color-mix(in srgb,var(--fg) 35%,transparent)}
+.rk-foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--s-3) var(--s-6)}
+.rk-try{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5)}
+.rk-try button{all:unset;cursor:pointer;font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);border-bottom:1px solid currentColor;color:color-mix(in srgb,var(--fg) 65%,transparent);transition:color .2s}
+.rk-try button:hover,.rk-try button:focus-visible{color:var(--hi)}
+.rk-try button:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
+.rk-fine{font:400 var(--t-label)/1.4 var(--font-label);text-transform:uppercase;letter-spacing:var(--track);color:color-mix(in srgb,var(--fg) 50%,transparent)}
+/* it builds up piece by piece as the screen arrives */
+.rk-js .rk-a{opacity:0;translate:0 18px;transition:opacity .7s var(--d,0s),translate .9s cubic-bezier(.2,.8,.15,1) var(--d,0s)}
+.rk-js.in .rk-a{opacity:1;translate:none}
+.rk-js .rk-a:nth-child(2){--d:.12s}.rk-js .rk-a:nth-child(3){--d:.24s}.rk-js .rk-a:nth-child(4){--d:.36s}
+@media (max-width:700px){.rocky{row-gap:var(--s-4);padding-top:calc(46px + var(--s-5))}.rk-two{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.rk-two>div{padding:var(--s-4)}.rk-two>div+div{border-left:0;border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}}
