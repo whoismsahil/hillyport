@@ -336,6 +336,10 @@ def about():
     <h2>Visual / Product Designer<br> at copods, since October 2022.</h2>
     <p class="ab-resume">{ext("Read the full resume " + NE, RESUME, "tlink")}</p>
   </div>
+</section>
+<section class="ab-story ab-life" aria-labelledby="life-title">
+  <h2 id="life-title" class="ab-head">Away from the screen</h2>
+  <p data-words>When I'm not pushing pixels, I'm being bossed around by <span class="life-h" tabindex="0" data-img="images/life/cats.webp" data-r="-5">cats</span>. I'm completely obsessed, and yes, I will stop mid-sentence to greet one on the street, and yes, it will probably ignore me. I take <span class="life-h" tabindex="0" data-img="images/life/photos-2.webp" data-r="4">pictures</span> of everything, record <span class="life-h" tabindex="0" data-img="images/life/moments.mp4" data-r="-3">little moments</span> I don't want to forget, and <span class="life-h" tabindex="0" data-img="images/life/biking.mp4" data-r="5">ride a bike</span> until my lower back files a complaint. I also write poems, because one creative outlet was never enough. I love <span class="life-h" tabindex="0" data-img="images/life/cars.webp" data-r="4">cars</span> but I still have to learn to drive one, and I'm a sucker for <span class="wip" tabindex="0" data-tip="Still figuring out|which one is me">perfumes</span> far too much. I <span class="life-h" tabindex="0" data-img="images/life/trekking.mp4" data-r="-4">trek, hike</span> and chase anything with a bit of <span class="life-h" tabindex="0" data-img="images/life/adventure.webp" data-r="3">adventure</span> in it, and I'm learning to <span class="life-h" tabindex="0" data-img="images/life/swimming.mp4" data-r="-6">swim</span>, which so far means I've thought about it a lot, from dry land.</p>
 </section>''')
 
 # the same top bar as the rest of the site, for the case studies

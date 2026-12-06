@@ -994,8 +994,13 @@ if($('.corner')&&root.classList.contains('arrive')&&!root.classList.contains('lo
   const words=$$('.wip');
   if(!words.length)return;
   const tag=document.createElement('div');
-  tag.className='blow-tag two mono';tag.setAttribute('aria-hidden','true');tag.textContent='Give me some time bro,\nit\u2019s still under work';
+  tag.className='blow-tag two mono';tag.setAttribute('aria-hidden','true');
   document.body.append(tag);
+  // each word can carry its own line, written with | where it should break
+  const say=word=>{
+    const text=(word.dataset.tip||'Give me some time bro,|it\u2019s still under work').replace('|','\n');
+    tag.textContent=text;tag.classList.toggle('two',text.includes('\n'));
+  };
   let timer=0;
   const hide=()=>{clearTimeout(timer);tag.classList.remove('on')};
   const show=(x,y)=>{
@@ -1004,8 +1009,8 @@ if($('.corner')&&root.classList.contains('arrive')&&!root.classList.contains('lo
     tag.classList.add('on');
   };
   words.forEach(word=>{
-    const under=()=>{const r=word.getBoundingClientRect();show(r.left,r.bottom+10)};
-    word.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')show(e.clientX+16,e.clientY+18)});
+    const under=()=>{say(word);const r=word.getBoundingClientRect();show(r.left,r.bottom+10)};
+    word.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){say(word);show(e.clientX+16,e.clientY+18)}});
     word.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
     word.addEventListener('click',()=>{under();timer=setTimeout(hide,2600)});
     word.addEventListener('focus',()=>{if(word.matches(':focus-visible'))under()});
@@ -1044,7 +1049,9 @@ if(location.hash)addEventListener('load',()=>document.getElementById(location.ha
     const line=innerHeight*.72+Math.max(0,innerHeight*.28-left);
     words.forEach(w=>{
       const r=w.getBoundingClientRect(),p=w.parentElement.getBoundingClientRect();
-      w.classList.toggle('lit',r.top+(r.left-p.left)/p.width*r.height<line);
+      // the last paragraph is read right where it sits: it is all lit by the time its title is in view
+      const at=w.closest('.ab-life')?innerHeight*.93:line;
+      w.classList.toggle('lit',r.top+(r.left-p.left)/p.width*r.height<at);
     });
   };
   addEventListener('scroll',read,{passive:true});
@@ -1405,4 +1412,46 @@ if(location.hash)addEventListener('load',()=>document.getElementById(location.ha
   addEventListener('scroll',follow,{passive:true});
   addEventListener('resize',follow);
   follow();
+})();
+
+// about: hover (or focus, or tap) a hobby word and its picture appears next to it
+(()=>{
+  const words=$$('.life-h');
+  if(!words.length)return;
+  const card=document.createElement('div');
+  card.className='life-card';card.setAttribute('aria-hidden','true');
+  document.body.append(card);
+  const show=w=>{
+    // a picture that is not there yet shows a striped frame instead of a broken image
+    // a word with several pictures (comma between them) shows the next one each time
+    const list=w.dataset.img.split(',');
+    w._n=((w._n??-1)+1)%list.length;
+    const src=list[w._n];
+    const clip=/\.(mp4|webm)$/.test(src);
+    const img=clip?document.createElement('video'):new Image();
+    if(clip){img.muted=true;img.loop=true;img.autoplay=true;img.playsInline=true;img.setAttribute('muted','');img.preload='auto'}
+    else img.alt='';
+    img.onerror=()=>card.replaceChildren(document.createElement('i'));
+    img.src=src;
+    card.replaceChildren(img);
+    if(clip)img.play().catch(()=>{});
+    card.style.setProperty('--r',`${w.dataset.r||-4}deg`);
+    card.classList.add('on');
+  };
+  const hide=()=>card.classList.remove('on');
+  const put=(x,y)=>{card.style.translate=`${Math.min(innerWidth-card.offsetWidth-12,x+18)}px ${Math.max(12,y-card.offsetHeight/2)}px`};
+  words.forEach(w=>{
+    w.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;show(w);put(e.clientX,e.clientY)});
+    w.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')put(e.clientX,e.clientY)});
+    w.addEventListener('pointerleave',hide);
+    w.addEventListener('focus',()=>{if(!w.matches(':focus-visible'))return;show(w);const r=w.getBoundingClientRect();put(r.right,r.top)});
+    w.addEventListener('blur',hide);
+    // on a touch screen a tap shows it above the word, and a tap elsewhere puts it away
+    w.addEventListener('click',()=>{
+      if(!matchMedia('(hover: none)').matches)return;
+      show(w);const r=w.getBoundingClientRect();put(r.left,r.top-card.offsetHeight*.9);
+    });
+  });
+  addEventListener('scroll',hide,{passive:true});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.life-h'))hide()});
 })();

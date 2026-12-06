@@ -442,3 +442,17 @@ html{scroll-behavior:auto}
 .nf-big{isolation:isolate;font-size:min(34vw,44svh);margin-block:0}
 .nf-line{font:400 var(--t-statement)/1.28 var(--serif)}
 @media (max-width:860px){.nf-big{font-size:40vw}}
+
+/* about: the hobby words show a picture where the pointer is */
+.life-h{color:var(--accent);border-bottom:2px dotted currentColor;cursor:default;outline:0}
+.life-h:hover,.life-h:focus-visible{border-bottom-style:solid}
+.life-card{position:fixed;left:0;top:0;z-index:30;width:clamp(150px,16vw,220px);padding:var(--s-2);background:var(--paper);box-shadow:0 10px 30px #11111133;pointer-events:none;opacity:0;scale:.8;rotate:var(--r,-4deg);transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1)}
+[data-theme=dark] .life-card{background:color-mix(in srgb,var(--ink) 16%,var(--paper));box-shadow:0 10px 30px #0000006b}
+.life-card.on{opacity:1;scale:1}
+.life-card img,.life-card video,.life-card i{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.life-card i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 9%,transparent) 0 10px,transparent 10px 20px)}
+.ab-life{padding-bottom:clamp(var(--s-12),30vh,var(--s-13))}
+
+/* a word with a tooltip but no picture gets the same red dotted underline */
+.ab-life .wip{color:var(--accent);border-bottom:2px dotted currentColor;outline:0}
+.ab-life .wip:hover,.ab-life .wip:focus-visible{border-bottom-style:solid}
