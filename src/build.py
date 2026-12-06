@@ -280,15 +280,17 @@ def playground():
   <p class="pg-line">Things I design and build after hours, for the fun of it. <span class="pg-hint">[ Drag them around ]</span></p>
   <div class="pgrid">{cards}</div>
 </section>
+<div class="rk-pin">
 <section class="rocky" aria-labelledby="rocky-title">
   <h2 id="rocky-title" class="rk-a">Human to Rocky</h2>
-  <p class="rk-note rk-a">I loved the book, then I loved the movie, so here we are. Type like a human, read it like Rocky, and learn his language.</p>
+  <p class="rk-note rk-a">I loved the book Project Hail Mary, then I loved the movie, so here we are. Type like a human, read it like Rocky, and learn his language.</p>
   <div class="rk-two rk-a">
     <div><label class="rk-lab" for="rk-in">Human</label><textarea id="rk-in" placeholder="Type something">How are you?</textarea></div>
     <div><div class="rk-lab">Rocky</div><div class="rk-out" aria-live="polite"></div></div>
   </div>
   <div class="rk-foot rk-a"><div class="rk-try">{tries}</div><span class="rk-fine">Fan made, not official</span></div>
-</section>''', "Vibecoded projects and visual work by Mohammad Sahil.", script=f'<script src="js/rocky.js?v={VERSION}"></script>')
+</section>
+</div>''', "Vibecoded projects and visual work by Mohammad Sahil.", script=f'<script src="js/rocky.js?v={VERSION}"></script>')
 
 # ---------- about ----------
 def about():

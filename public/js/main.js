@@ -957,26 +957,12 @@ if($('.corner')&&root.classList.contains('arrive')&&!root.classList.contains('lo
   drift();
 })();
 
-// playground: Human to Rocky slides up over the title like the work sheet on Home, and the navbar turns dark with it
+// playground: the navbar turns dark while Human to Rocky is under it, as it does with the work section on Home
 (()=>{
-  const sheet=$('.rocky'),bar=$('header'),back=$('.pg-back'),grid=$('.pgrid');
-  if(!sheet||!bar||!back)return;
-  const table=back.parentElement,clamp=v=>Math.min(1,Math.max(0,v));
+  const sheet=$('.rocky'),bar=$('header');
+  if(!sheet||!bar)return;
   const check=()=>{
-    const r=sheet.getBoundingClientRect(),c=clamp((innerHeight-r.top)/(innerHeight-46));
-    // the cards shrink with the light panel and are cropped by it, so they never spill onto the dark
-    if(c){
-      back.style.transform='';if(grid)grid.style.cssText='';
-      if(grid){
-        const b=back.getBoundingClientRect(),g=grid.getBoundingClientRect();
-        grid.style.clipPath=`inset(${b.top-g.top}px ${g.right-b.right}px ${g.bottom-b.bottom}px ${b.left-g.left}px)`;
-        grid.style.transformOrigin=`${b.left+b.width/2-g.left}px ${b.top+b.height/2-g.top}px`;
-        grid.style.transform=`scale(${1-.12*c})`;
-      }
-      back.style.transform=`scale(${1-.12*c})`;
-    }else{back.style.transform='';if(grid)grid.style.cssText=''}
-    table.classList.toggle('receding',c>0);
-    const dark=c>.02&&r.bottom>46;
+    const r=sheet.getBoundingClientRect(),dark=r.top<=46&&r.bottom>46;
     if(dark!==bar.classList.contains('dark')){bar.classList.toggle('dark',dark);decode()}
   };
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check();
