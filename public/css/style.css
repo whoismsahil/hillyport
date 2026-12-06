@@ -436,3 +436,9 @@ html{scroll-behavior:auto}
 .rk-js.in .rk-a{opacity:1;translate:none}
 .rk-js .rk-a:nth-child(2){--d:.12s}.rk-js .rk-a:nth-child(3){--d:.24s}.rk-js .rk-a:nth-child(4){--d:.36s}
 @media (max-width:700px){.rocky{row-gap:var(--s-4);padding-top:calc(46px + var(--s-5))}.rk-two{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.rk-two>div{padding:var(--s-4)}.rk-two>div+div{border-left:0;border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}}
+
+/* 404: the big word with its flowers, standing still */
+.nf{min-height:calc(100svh - 46px);margin-top:46px;display:grid;align-content:center;justify-items:center;gap:var(--s-5);padding:var(--s-8) var(--pad);text-align:center}
+.nf-big{isolation:isolate;font-size:min(34vw,44svh);margin-block:0}
+.nf-line{font:400 var(--t-statement)/1.28 var(--serif)}
+@media (max-width:860px){.nf-big{font-size:40vw}}

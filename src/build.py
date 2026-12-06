@@ -164,6 +164,16 @@ def page(file, title, body, desc="Mohammad Sahil, product and visual designer.",
 </html>
 ''')
 
+# ---------- 404 ----------
+page("404.html", "Page not found - Mohammad Sahil", """
+<section class="nf" aria-labelledby="nf-title">
+  <h1 id="nf-title" class="sr">404. This page wandered off.</h1>
+  <div class="big nf-big" aria-hidden="true"><span class="char">404</span></div>
+  <p class="nf-line">This page wandered off.</p>
+  <a class="tlink" href="index.html">Go back to home</a>
+</section>
+""", "This page wandered off.", script=f'<script src="js/notfound.js?v={VERSION}"></script>')
+
 # ---------- projects ----------
 PROJECTS = [
   dict(file="mobilecloud.html", name="Route 66", tag="Design direction - AI infrastructure",
